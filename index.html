@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <dialog class="addmodal">
+        <form class="addform">
+            <input type="file" name="addimg">
+            <input type="text" placeholder="Name..." name="addname">
+            <input type="text" placeholder="Number..." name="addnumber">
+            <input type="text" placeholder="Description..." name="adddescription">
+            <input type="text" placeholder="Rate..." name="addrate">
+            <input type="text" placeholder="Deposit..." name="adddeposit">
+            <input type="text" placeholder="Info" name="addinfo">
+            <select name="addstatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+            <button type="submit" class="savebtn">Add</button>
+            <button type="button" class="cancelbtn">Cancel</button>
+        </form>
+    </dialog>
+    <dialog class="editmodal">
+        <form class="editform">
+            <input type="file" name="editimg">
+            <input type="text" placeholder="Name..." name="editname">
+            <input type="text" placeholder="Number..." name="editnumber">
+            <input type="text" placeholder="Description..." name="editdescription">
+            <input type="text" placeholder="Rate..." name="editrate">
+            <input type="text" placeholder="Deposit..." name="editdeposit">
+            <input type="text" placeholder="Info" name="editinfo">
+            <select name="editstatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+            <button class="updatebtn">Add</button>
+            <button class="cancelbtn1">Cancel</button>
+        </form>
+    </dialog>
+    <dialog class="viewmodal">
+        <form class="viewform">
+            <input type="file" name="viewimg">
+            <input type="text" placeholder="Name..." name="viewname">
+            <input type="text" placeholder="Number..." name="viewnumber">
+            <input type="text" placeholder="Description..." name="viewdescription">
+            <input type="text" placeholder="Rate..." name="viewrate">
+            <input type="text" placeholder="Deposit..." name="viewdeposit">
+            <input type="text" placeholder="Info" name="viewinfo">
+            <select name="viewstatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+            <button class="cancelbtn2">Close</button>
+        </form>
+    </dialog>
+    <table>
+        <thead>
+            <tr>
+                <th><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filter" viewBox="0 0 16 16">
+  <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5"/>
+</svg></th>
+                <th><input type="text" placeholder="Search..." class="search""></th>
+                <th></th>
+                <th><select class="filter">
+                    <option value="all">All</option>
+                    <option value="Active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select></th>
+                <th><svg  class="delicon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+  <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
+</svg></th>
+                <th><button class="addbtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+</svg>Add Customer</button></th>
+            </tr>
+            <tr>
+                <th><input type="checkbox">
+                <span>Name</span></th>
+                <th>Description</th>
+                <th>Rate</th>
+                <th>Deposit</th>
+                <th>Status</th>
+                <th><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots" viewBox="0 0 16 16">
+  <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>
+</svg></th>
+            </tr>
+        </thead>
+        <tbody class="box"></tbody>
+    </table>
+</body>
+<script type="module" src="./js/main.js"></script>
+</html>

@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding: 50px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: white;
+}
+
+th, td {
+    text-align: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: #475569;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+tr:hover {
+    background-color: #f1f5f9;
+    transition: background-color 0.2s ease;
+}
+
+.addbtn {
+    background-color: #0A65FF;
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.addbtn:hover {
+    background-color: #0954d4;
+    transform: translateY(-1px);
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search input:focus {
+    outline: none;
+    border-color: #0A65FF;
+    box-shadow: 0 0 0 3px rgba(10, 101, 255, 0.1);
+}
+
+dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    max-width: 500px;
+    width: 90%;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.addform, .editform, .viewform {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.addform input, .editform input, .viewform input,
+.addform select, .editform select, .viewform select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.addform input:focus, .editform input:focus, .viewform input:focus,
+.addform select:focus, .editform select:focus, .viewform select:focus {
+    outline: none;
+    border-color: #0A65FF;
+    box-shadow: 0 0 0 3px rgba(10, 101, 255, 0.1);
+}
+
+.savebtn, .updatebtn {
+    background-color: #0A65FF;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.savebtn:hover, .updatebtn:hover {
+    background-color: #0954d4;
+}
+
+.cancelbtn, .cancelbtn1, .cancelbtn2 {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cancelbtn:hover, .cancelbtn1:hover, .cancelbtn2:hover {
+    background-color: #e2e8f0;
+}
+
+.delbtn, .editbtn, .viewbtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delbtn:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.editbtn:hover {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.viewbtn:hover {
+    background-color: #f0f9ff;
+    color: #0369a1;
+}
+
+.delicon {
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.delicon:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0A65FF;
+    cursor: pointer;
+}
+
+td:nth-child(5) {
+    font-weight: 500;
+}
+
+td:nth-child(5):contains("active") {
+    color: #059669;
+}
+
+td:nth-child(5):contains("inactive") {
+    color: #dc2626;
+}
+
+thead tr:first-child {
+    background-color: #f8fafc;
+}
+
+thead tr:first-child th {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px 20px;
+}
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+    
+    th, td {
+        padding: 12px 8px;
+    }
+    
+    .user {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+    
+    img {
+        width: 36px;
+        height: 36px;
+    }
+}
